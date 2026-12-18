@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock-paper-scissors</title>
+</head>
+<style>
+  
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #10091c, #241332, #421d50);
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Background Glow */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: #ec4899;
+    top: -120px;
+    left: -100px;
+}
+
+body::after {
+    background: #9333ea;
+    bottom: -120px;
+    right: -100px;
+}
+
+/* Main Container */
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 28px;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Headings */
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    background: linear-gradient(135deg, #f9a8d4, #c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #f5d0fe;
+    margin-bottom: 25px;
+}
+
+.welcome-screen p {
+    margin-top: 15px;
+    color: #d8b4e8;
+    font-size: 15px;
+}
+
+/* Welcome Emojis */
+
+.emoji-container {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.emoji {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(236, 72, 153, 0.10);
+    border: 1px solid rgba(244, 114, 182, 0.25);
+    border-radius: 22px;
+    font-size: 42px;
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12);
+    transition: all 0.3s ease;
+}
+
+/* Start Button */
+
+#start-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ec4899, #9333ea);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(236, 72, 153, 0.3);
+    transition: all 0.3s ease;
+}
+
+#start-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.5);
+}
+
+#start-button:active {
+    transform: scale(0.97);
+}
+
+/* Game Options */
+
+.game-screen {
+    display: none;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.options .emoji {
+    cursor: pointer;
+    outline: none;
+}
+
+.options .emoji:hover {
+    transform: translateY(-10px) scale(1.08);
+    background: rgba(236, 72, 153, 0.25);
+    border-color: #f472b6;
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.3);
+}
+
+.options .emoji:active {
+    transform: scale(0.92);
+}
+
+.options .emoji:focus-visible {
+    outline: 3px solid #f9a8d4;
+    outline-offset: 4px;
+}
+
+/* Option Labels */
+
+.options-labels {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 65px;
+    margin-top: 15px;
+    color: #d8b4e8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Result Display */
+
+#result {
+    margin-top: 35px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 20px;
+    font-weight: 700;
+    color: #f5d0fe;
+    transition: all 0.3s ease;
+}
+
+/* Win Result */
+
+#result.win {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(74, 222, 128, 0.35);
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.12);
+}
+
+/* Lose Result */
+
+#result.lose {
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(251, 113, 133, 0.35);
+    box-shadow: 0 0 25px rgba(244, 63, 94, 0.12);
+}
+
+/* Draw Result */
+
+#result.draw {
+    color: #fcd34d;
+    background: rgba(234, 179, 8, 0.12);
+    border-color: rgba(250, 204, 21, 0.35);
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.12);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .emoji {
+        width: 70px;
+        height: 70px;
+        font-size: 34px;
+    }
+
+    .emoji-container {
+        gap: 13px;
+    }
+
+    .options {
+        gap: 12px;
+    }
+
+    .options-labels {
+        gap: 48px;
+    }
+
+    #result {
+        font-size: 17px;
+    }
+}
+</style>
+
+<body>
+    <div class="container">
+        <div class="welcome-screen">
+            <h1>ROCK PAPER SCISSORS</h1>
+            <p>Let's play🎮</p>
+            <div class="emoji-container">
+                <div class="emoji">🪨</div>
+                <div class="emoji">✋</div>
+                <div class="emoji">✌️</div>
+            </div>
+            <button id="start-button">
+                TAP TO START
+            </button>
+        </div>
+        <div class="game-screen">
+            <h2>Choose one</h2>
+            <div class="options">
+                <button class="emoji" data-option="Rock">🪨</button>
+                <button class="emoji" data-option="Paper">✋</button>
+                <button class="emoji" data-option="Scissors">✌️</button>
+            </div>
+            <div class="options-labels">
+                <p>Rock</p>
+                <p>Paper</p>
+                <p>Scissor</p>
+            </div>
+            <h3 id="result">make your move !!</h3>
+        </div>
+        <script src="script.js"></script>
+</body>
+
+</html>

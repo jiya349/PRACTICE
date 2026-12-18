@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Says</title>
+</head>
+<style>
+    
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #10091c, #241332, #421d50);
+    overflow: hidden;
+}
+
+/* Background Glow */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: #ec4899;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #9333ea;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* Game Buttons */
+
+.red,
+.blue,
+.green,
+.yellow {
+    width: 175px;
+    height: 175px;
+    border: 3px solid rgba(255, 255, 255, 0.17);
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    box-shadow:
+        inset 0 3px 12px rgba(255, 255, 255, 0.2),
+        inset 0 -8px 15px rgba(0, 0, 0, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Individual Colors */
+
+.red {
+    background: linear-gradient(145deg, #ff6685, #c21845);
+}
+
+.blue {
+    background: linear-gradient(145deg, #60a5fa, #1d4ed8);
+}
+
+.green {
+    background: linear-gradient(145deg, #4ade80, #15803d);
+}
+
+.yellow {
+    background: linear-gradient(145deg, #fde047, #ca8a04);
+}
+
+/* Hover Effects */
+
+.red:hover,
+.blue:hover,
+.green:hover,
+.yellow:hover {
+    transform: scale(1.04);
+    filter: brightness(1.15);
+}
+
+/* Simon Flash Effect */
+
+.red.active {
+    background: #ff9aad;
+    box-shadow: 0 0 40px #fb7185, inset 0 0 25px white;
+    filter: brightness(1.5);
+}
+
+.blue.active {
+    background: #93c5fd;
+    box-shadow: 0 0 40px #60a5fa, inset 0 0 25px white;
+    filter: brightness(1.5);
+}
+
+.green.active {
+    background: #86efac;
+    box-shadow: 0 0 40px #4ade80, inset 0 0 25px white;
+    filter: brightness(1.5);
+}
+
+.yellow.active {
+    background: #fef08a;
+    box-shadow: 0 0 40px #fde047, inset 0 0 25px white;
+    filter: brightness(1.5);
+}
+
+/* Click Effect */
+
+.red:active,
+.blue:active,
+.green:active,
+.yellow:active {
+    transform: scale(0.94);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    body {
+        gap: 12px;
+    }
+
+    .red,
+    .blue,
+    .green,
+    .yellow {
+        width: 135px;
+        height: 135px;
+        border-radius: 24px;
+    }
+}
+
+</style>
+
+<body>
+    <div class="container">
+    <div class="red"></div>
+    <div class="blue"></div>
+    <div class="green"></div>
+    <div class="yellow"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

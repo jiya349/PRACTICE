@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEMORY-CARD</title>
+</head>
+<style>
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    font-family: 'Poppins', sans-serif;
+    color: #44204d;
+    background: linear-gradient(135deg, #ffb3c7, #ffc8a2, #d8b4ff, #a9d6ff);
+    background-size: 300% 300%;
+    animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    padding: 38px;
+    text-align: center;
+    background: #fff9fc;
+    border: 3px solid white;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(114, 42, 105, 0.2);
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #e84393;
+    text-shadow: 2px 3px 0 #ffd6e7;
+    margin-bottom: 8px;
+}
+
+p {
+    color: #86517e;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+h3 {
+    display: inline-block;
+    padding: 11px 24px;
+    border-radius: 30px;
+    background: #ffe0ed;
+    color: #d63384;
+    border: 2px solid #ffb4d2;
+    font-size: 15px;
+}
+
+#moves {
+    color: #a13bb5;
+    font-weight: 800;
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.card {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ff70a6, #e84393);
+    border: 3px solid white;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #bd397e;
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 12px 0 #bd397e;
+}
+
+.card.flipped {
+    background: linear-gradient(145deg, #ffe66d, #ffb347);
+    color: #713d27;
+    border-color: white;
+    box-shadow: 0 7px 0 #e49a36;
+}
+
+#start {
+    padding: 14px 38px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff4f9a, #a64dff);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #8337ad;
+    transition: 0.25s ease;
+}
+
+#start:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 11px 0 #8337ad;
+}
+
+#start:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #8337ad;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #cards {
+        gap: 10px;
+    }
+
+    .card {
+        height: 75px;
+        font-size: 28px;
+    }
+}
+
+
+</style>
+<body>
+    <div class="container">
+        <h1>Memory card game</h1>
+        <p>Find all matching pairs!</p>
+        <h3>Moves: <span id="moves">0</span></h3>
+        <div id="cards">
+
+        </div>
+        <button id="start">Start Game</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

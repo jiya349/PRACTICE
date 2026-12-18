@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice-roll</title>
+</head>
+<body>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+    color: white;
+}
+
+
+@media (max-width: 400px) {
+    .dice1,
+    .dice2 {
+        width: 90px;
+        height: 90px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+}
+
+/* Dice Animation */
+
+@keyframes diceRoll {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(90deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(0.9);
+    }
+
+    75% {
+        transform: rotate(270deg) scale(1.1);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+.rolling {
+    animation: diceRoll 0.6s ease-in-out;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.container > p {
+    color: #94a3b8;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.dice-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.dice1,
+.dice2 {
+    width: 110px;
+    height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #ffffff, #dbe4f0);
+    color: #111827;
+    font-size: 45px;
+    font-weight: bold;
+    border-radius: 20px;
+    box-shadow: 8px 8px 18px rgba(0, 0, 0, 0.3),
+                inset -4px -4px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.dice1:hover,
+.dice2:hover {
+    transform: translateY(-5px) rotate(5deg);
+}
+
+.result {
+    margin-bottom: 30px;
+    color: #cbd5e1;
+}
+
+#total {
+    color: #38bdf8;
+}
+
+#roll-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+#roll-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+}
+
+#roll-button:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 400px) {
+    .dice1,
+    .dice2 {
+        width: 90px;
+        height: 90px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+    
+}
+    </style>
+        <div class="container">
+            <h1>Dice Arena</h1>
+            <p>Roll the Dice</p>
+            <div class="dice-container">
+                <div class="dice1">1</div>
+                <div class="dice2">1</div>
+            </div>
+            <div class="result">
+                <h2>Total Score: <span id="total">2</span></h2>
+            </div>
+            <button id="roll-button">Roll Dice</button>
+        </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
